@@ -15,7 +15,7 @@ window.SH = {
       gl_FragColor = vec4(mix(texture2D(base, vUv).rgb, s/16.0, k), 1.0); }`,
   // sunlight in dusty air, marched through the real shadow map
   vol: `#include <packing>
-    uniform sampler2D tDepth; uniform sampler2D shadow; uniform mat4 shadowM; uniform mat4 VP; uniform vec2 dpx; uniform float aspect; uniform mat4 invVP; uniform vec3 eye; uniform vec3 sun; uniform float time, fr; varying vec2 vUv;
+    uniform sampler2D tDepth; uniform sampler2D shadow; uniform mat4 shadowM; uniform mat4 VP; uniform vec2 dpx; uniform float aspect; uniform mat4 invVP; uniform vec3 eye; uniform vec3 sun; uniform float time, fr, out_; varying vec2 vUv;
     float h(vec2 p){ p += 5.588238*fr; return fract(52.9829189*fract(dot(p, vec2(0.06711056,0.00583715)))); }
     vec3 wp(vec2 u){ u = (floor(u/dpx-0.25)+0.5)*dpx; vec4 w = invVP * vec4(u*2.0-1.0, texture2D(tDepth, u).x*2.0-1.0, 1.0); return w.xyz/w.w; }
     float ao(vec3 p, float j){
@@ -26,7 +26,7 @@ window.SH = {
     void main(){
       vec4 w = invVP * vec4(vUv*2.0-1.0, texture2D(tDepth, vUv).x*2.0-1.0, 1.0); vec3 p = w.xyz/w.w, d = p-eye; float L = length(d); d /= L; L = min(L, 8.5);
       if (d.z < 0.0) L = min(L, (0.0-eye.z)/d.z); // stop at the window wall
-      float j = h(gl_FragCoord.xy), s = 0.0;
+      float j = h(gl_FragCoord.xy), s = 0.0; if (out_ > .5) { gl_FragColor = vec4(0.0, ao(p, h(gl_FragCoord.yx+17.0)), 0.0, 1.0); return; }
       for (int i=0;i<18;i++) { float t = L*(float(i)+j)/18.0; vec3 q = eye+d*t; vec4 c = shadowM*vec4(q,1.0); c.xyz /= c.w;
         float lit = step(c.z-0.002, unpackRGBAToDepth(texture2D(shadow, c.xy)));
         float n = 0.72+0.28*sin(q.x*3.1+time*.13+sin(q.y*4.3-time*.1)*1.4)*sin(q.z*2.7-time*.09+q.y*2.0);

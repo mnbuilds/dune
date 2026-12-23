@@ -12,6 +12,7 @@ export const LOOK = {
   7: { t: [1.08, .95, .84], l: [.014, .002, 0], s: .98, c: .14, e: .80, a: '#ff9a3c' },
   8: { t: [1.04, .97, .90], l: [.006, .002, 0], s: 1.02, c: .12, e: .92, a: '#ff9db8' },
   9: { t: [1.05, .95, .92], l: [.014, 0, 0], s: .96, c: .18, e: .96, a: '#ff6a5a' },
+  12: { t: [1.0, 1.0, 1.02], l: [.002, .004, .009], s: 1.06, c: .07, e: 1.0, a: '#a9c8ff' },
   10: { t: [.92, 1.0, 1.06], l: [0, .006, .012], s: .96, c: .10, e: .94, a: '#9fd6ff' } };
 export function makePlus(X) {
   const { S, cat, G, scene, FX, AU, clamp, lerp, damp, pop, buzz, banner, hint, glowTex, wisps, wispLight, doorLight, HM, MF } = X, R = Math.random, rr = (a, b) => a + (b - a) * R(), t1 = new V3(), t2 = new V3(), wrap = a => ((a + Math.PI) % 6.28318 + 6.28318) % 6.28318 - Math.PI;
@@ -19,7 +20,7 @@ export function makePlus(X) {
 
   /* ---------- the look of the place ---------- */
   function grade(dt) {
-    const id = S.mode === 'play' || S.mode === 'over' ? S.chap >= 2 ? S.chap : 0 : 0, L = LOOK[id] || LOOK[0], k = damp(S.mode === 'title' ? 9 : 2.2, dt); cur.t.lerp(t1.set(...L.t), k); cur.l.lerp(t1.set(...L.l), k); cur.s += (L.s - cur.s) * k; cur.c += (L.c - cur.c) * k; let e = L.e; if (id === 10 && P.dark) e = .16; cur.e += (e - cur.e) * k; const h = P.heat = Math.max(0, P.heat - dt * .7);
+    const id = S.cut ? 0 : S.mode === 'play' || S.mode === 'over' ? S.chap >= 2 ? S.chap : 0 : 0, L = LOOK[id] || LOOK[0], k = damp(S.mode === 'title' ? 9 : 2.2, dt); cur.t.lerp(t1.set(...L.t), k); cur.l.lerp(t1.set(...L.l), k); cur.s += (L.s - cur.s) * k; cur.c += (L.c - cur.c) * k; let e = L.e; if (id === 10 && P.dark) e = .16; cur.e += (e - cur.e) * k; const h = P.heat = Math.max(0, P.heat - dt * .7);
     u.gT.value.copy(cur.t); if (h > 0) u.gT.value.lerp(t1.set(1.22, .92, .70), h * .6); u.gL.value.copy(cur.l); u.gP.value.set(cur.s + h * .25, cur.c + h * .1); P.dn = lerp(P.dn || 1, cat.den && cat.den.br || 1, damp(1.6, dt)); P.e = cur.e * P.dn;
     if (acc !== id) { acc = id; const st = document.documentElement.style; if (L.a) st.setProperty('--sun', L.a); else st.removeProperty('--sun'); }
   }
