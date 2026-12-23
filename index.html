@@ -21,7 +21,19 @@
 <link rel="manifest" href="app.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>
+/* a phone must not zoom the page: two thumbs on the glass are not a pinch and quick taps are not a double tap. If it is zoomed all the same, every way back stays open */
+(function(){var v=window.visualViewport,big=function(){return !!v&&v.scale>1.02},o={passive:false,capture:true},t0=0,x0=0,y0=0,sx=0,sy=0,T=0,H=document.documentElement,
+ M=document.querySelector('meta[name=viewport]'),base=M.content,add=function(n,f){document.addEventListener(n,f,o)};
+ ['gesturestart','gesturechange'].forEach(function(n){add(n,function(e){if(!big())e.preventDefault()})});
+ add('touchstart',function(e){var t=e.changedTouches[0];sx=t.clientX;sy=t.clientY});
+ add('touchmove',function(e){if(e.touches.length>1&&e.cancelable&&!big())e.preventDefault()});
+ add('touchend',function(e){var t=e.changedTouches[0],n=e.timeStamp,two=n-t0<420&&Math.hypot(t.clientX-x0,t.clientY-y0)<70,still=Math.hypot(t.clientX-sx,t.clientY-sy)<12;t0=n;x0=t.clientX;y0=t.clientY;
+  if(!two||!e.cancelable||big())return;e.preventDefault();if(still&&e.target.dispatchEvent)e.target.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:x0,clientY:y0}))});
+ if(v)v.addEventListener('resize',function(){H.classList.toggle('zoomed',big());clearTimeout(T);if(big())T=setTimeout(function(){M.content='width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1.001';setTimeout(function(){M.content=base},60)},500)})})();
+</script>
 <style>
+html{touch-action:none;overscroll-behavior:none} html.zoomed,html.zoomed *{touch-action:manipulation!important}
 :root{ /* one warm room at golden hour: full-bleed 3D, a chunky 70s paperback face for the voice of the cat, quiet sans for everything else */
   --ink:#fff6e6; --dim:rgba(255,246,230,.72); --dark:#1c120b; --sun:#ffc266; --rust:#e0673a; --glass:rgba(28,18,11,.50); --edge:rgba(255,246,230,.20);
   --display:"Caprasimo","Cooper Black",Georgia,serif; --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif; color-scheme:dark;
