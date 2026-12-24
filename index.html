@@ -49,6 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer} button:focus-visible{outline:2
 <body>
 <style>
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#shot{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;visibility:hidden;opacity:0} #shot.on{visibility:visible;opacity:1;animation:drift 12s linear both} #shot.out{opacity:0;transition:opacity .7s cubic-bezier(.4,0,.4,1)} @keyframes drift{to{transform:scale(1.10)}} @media (prefers-reduced-motion:reduce){#shot.on{animation:none}}
 .lid{will-change:transform;position:fixed;left:-10%;right:-10%;height:62%;background:#0c0704;pointer-events:none;z-index:4}
 #lidT{top:0;border-radius:0 0 50% 50%/0 0 22% 22%;transform:translateY(-105%)} #lidB{bottom:0;border-radius:50% 50% 0 0/22% 22% 0 0;transform:translateY(105%)}
 #load{position:fixed;inset:0;z-index:9;background:var(--dark);display:flex;flex-direction:column;justify-content:flex-end;padding:28px 24px 40px;gap:14px;transition:opacity .8s}
@@ -56,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer} button:focus-visible{outline:2
 @media (orientation:landscape){#load::before{background:linear-gradient(180deg,rgba(20,12,8,0) 40%,rgba(20,12,8,.86) 92%),url(t/poster_l.webp) 50% 45%/cover no-repeat}}
 #load b{font:400 clamp(40px,12vw,84px)/.95 var(--display)} #load .bar{height:3px;background:rgba(255,246,230,.18);max-width:420px} #load .bar i{display:block;height:100%;width:0;background:var(--sun)} #loadMsg{color:var(--dim);margin:0}
 </style>
-<canvas id="view" tabindex="0" aria-label="Game view. W A S D moves, drag or mouse looks, space leaps, click or F bats with a paw."></canvas>
+<canvas id="view" tabindex="0" aria-label="Game view. W A S D moves, drag or mouse looks, space leaps, click or F bats with a paw."></canvas><canvas id="shot" aria-hidden="true"></canvas>
 <div id="zfx"></div><div class="lid" id="lidT"></div><div class="lid" id="lidB"></div>
 
 <style>
