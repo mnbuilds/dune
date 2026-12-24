@@ -21,6 +21,10 @@
 <link rel="manifest" href="app.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>(function(){var V='d162d25924',N='',B=0;function go(){try{var o=(sessionStorage.getItem('nhv')||'').split('|');if(o[0]===N&&Date.now()-o[1]<60000)return;sessionStorage.setItem('nhv',N+'|'+Date.now());}catch(e){if(location.search.indexOf(N)>0)return;}location.replace(location.pathname+'?v='+N);}if(/[?]v=/.test(location.search))try{history.replaceState(null,'',location.pathname);}catch(e){}
+function idle(){var l=document.getElementById('load'),p=document.getElementById('panel');return l&&l.style.opacity!=='0'||p&&!p.hidden&&p.dataset.k==='title'&&!document.body.classList.contains('dk');}
+function look(){if(B)return;B=1;fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(x){B=0;x=x.trim();if(x&&x.length===10&&x!==V){N=x;if(!document.getElementById('panel')||idle())go();}}).catch(function(){B=0;});}
+look();document.addEventListener('visibilitychange',function(){if(!document.hidden)look();});addEventListener('pageshow',function(e){if(e.persisted)look();});setInterval(function(){if(N&&!document.hidden&&idle())go();},4000);})();</script>
 <script>
 /* a phone must not zoom the page: two thumbs on the glass are not a pinch and quick taps are not a double tap. If it is zoomed all the same, every way back stays open */
 (function(){var v=window.visualViewport,big=function(){return !!v&&v.scale>1.02},o={passive:false,capture:true},t0=0,x0=0,y0=0,sx=0,sy=0,T=0,H=document.documentElement,
@@ -160,9 +164,9 @@ body.fly .act,body.fly .top,body.fly #hint,body.cut .act,body.cut .top,body.cut 
 </section>
 <div id="load"><b>Nobody's Home</b><div class="bar"><i id="loadBar"></i></div><p id="loadMsg">Opening the curtains</p></div>
 
-<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","cannon-es":"./lib/cannon-es.js"}}</script>
-<script src="shaders.js"></script>
-<script src="audio.js"></script>
-<script type="module" src="game.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","cannon-es":"./lib/cannon-es.js","./arms.js":"./arms.js?v=d135347c","./audio.js":"./audio.js?v=c188c070","./brawl.js":"./brawl.js?v=201f6808","./catrig.js":"./catrig.js?v=430d9be5","./cozy.js":"./cozy.js?v=258622d6","./fetch.js":"./fetch.js?v=724b9c07","./fx.js":"./fx.js?v=b75f7e05","./game.js":"./game.js?v=910447c7","./home.js":"./home.js?v=fffcde92","./human.js":"./human.js?v=bf1af09b","./knock.js":"./knock.js?v=2347308b","./lines.js":"./lines.js?v=79a52a9f","./modes.js":"./modes.js?v=9f7afccc","./moves.js":"./moves.js?v=26402d7b","./night.js":"./night.js?v=11314e03","./out.js":"./out.js?v=d6ec352a","./plus.js":"./plus.js?v=641998e0","./seek.js":"./seek.js?v=dcc12062","./shaders.js":"./shaders.js?v=acbd80e7","./touch.js":"./touch.js?v=ab46ed24","./xmas.js":"./xmas.js?v=18b298da"}}</script>
+<script src="shaders.js?v=acbd80e7"></script>
+<script src="audio.js?v=c188c070"></script>
+<script type="module" src="game.js?v=910447c7"></script>
 </body>
 </html>
